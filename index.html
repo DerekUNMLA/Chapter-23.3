@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathon Body System Challenge</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      color: #111827;
+      margin: 0 auto;
+      max-width: 800px;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .scenario {
+      background: #fff;
+      padding: 1rem;
+      border-left: 4px solid #3b82f6;
+      margin-bottom: 2rem;
+    }
+    .question {
+      margin: 1.5rem 0;
+    }
+    .question select {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+    .feedback {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    .correct {
+      color: green;
+    }
+    .incorrect {
+      color: red;
+    }
+    button {
+      margin-top: 2rem;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏃‍♀️ What’s the Point? Running a Marathon</h1>
+
+  <div class="scenario">
+    <p>
+      You are running a marathon. With each step, multiple organ systems must coordinate quickly and automatically.
+      Let’s predict how the body responds. After you submit your answers, reflect on what surprised you.
+    </p>
+  </div>
+
+  <div class="question">
+    <label><strong>1. Your breathing becomes faster and deeper. Which system is directly responsible?</strong></label><br>
+    <select id="q1">
+      <option value="">-- Select an answer --</option>
+      <option value="Nervous">Nervous system</option>
+      <option value="Digestive">Digestive system</option>
+      <option value="Immune">Immune system</option>
+    </select>
+    <div id="f1" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label><strong>2. Your muscles contract repeatedly and powerfully. What system is in action?</strong></label><br>
+    <select id="q2">
+      <option value="">-- Select an answer --</option>
+      <option value="Skeletal">Skeletal system</option>
+      <option value="Muscular">Muscular system</option>
+      <option value="Integumentary">Integumentary system</option>
+    </select>
+    <div id="f2" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label><strong>3. Glucose is released from storage to fuel your cells. What system makes this happen?</strong></label><br>
+    <select id="q3">
+      <option value="">-- Select an answer --</option>
+      <option value="Respiratory">Respiratory system</option>
+      <option value="Endocrine">Endocrine system</option>
+      <option value="Circulatory">Circulatory system</option>
+    </select>
+    <div id="f3" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label><strong>4. Sweat pours from your skin to cool you down. Which system is working here?</strong></label><br>
+    <select id="q4">
+      <option value="">-- Select an answer --</option>
+      <option value="Lymphatic">Lymphatic system</option>
+      <option value="Integumentary">Integumentary system</option>
+      <option value="Digestive">Digestive system</option>
+    </select>
+    <div id="f4" class="feedback"></div>
+  </div>
+
+  <div class="question">
+    <label><strong>5. Oxygen is delivered from your lungs to your muscles. Which two systems are involved?</strong></label><br>
+    <select id="q5">
+      <option value="">-- Select an answer --</option>
+      <option value="Endocrine + Nervous">Endocrine + Nervous</option>
+      <option value="Circulatory + Respiratory">Circulatory + Respiratory</option>
+      <option value="Skeletal + Digestive">Skeletal + Digestive</option>
+    </select>
+    <div id="f5" class="feedback"></div>
+  </div>
+
+  <button onclick="checkAnswers()">Check My Predictions</button>
+
+  <script>
+    const answers = {
+      q1: "Nervous",
+      q2: "Muscular",
+      q3: "Endocrine",
+      q4: "Integumentary",
+      q5: "Circulatory + Respiratory"
+    };
+
+    function checkAnswers() {
+      for (let i = 1; i <= 5; i++) {
+        const q = document.getElementById(`q${i}`);
+        const f = document.getElementById(`f${i}`);
+        if (q.value === answers[`q${i}`]) {
+          f.textContent = "✅ Correct!";
+          f.className = "feedback correct";
+        } else {
+          f.textContent = `❌ Try again. Hint: Think about body coordination during running.`;
+          f.className = "feedback incorrect";
+        }
+      }
+    }
+  </script>
+
+
+</body></html>
